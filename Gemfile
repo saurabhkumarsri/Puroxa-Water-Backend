@@ -24,7 +24,7 @@ gem "hotwire-rails"
 gem "importmap-rails"
 
 
-gem "graphql", "~> 2.0"
+gem "graphql", "~> 2.5"
 gem "graphiql-rails", group: :development
 
 # Reduces boot times through caching; required in config/boot.rb
