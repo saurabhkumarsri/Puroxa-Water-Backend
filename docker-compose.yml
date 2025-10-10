@@ -1,0 +1,45 @@
+version: "3.9"
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "4000:3000"   # 👈 backend will be accessible on localhost:4000
+    depends_on:
+      - db
+      - redis
+    environment:
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=KBpYV7MxlBJPVgQE5YHfhGmUHrfKw9R8KA+x8Z1KUv0=
+      - POSTGRES_HOST=db
+      - POSTGRES_DB= puroxa_dev
+      - REDIS_URL=redis://redis:6379/1
+      - SECRET_KEY_BASE=2b190ce5a83f4073ccab3cc68a329c41b1b90caacd73e8f5f47cc5f252f4c6a4f5a6f6679c8d9f2dd3b45a791bd54d9f350e13d4b73a7a58a727aebe5561f035
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:8080"   # 👈 frontend will be accessible on localhost:4200
+    volumes:
+      - ./frontend:/app
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: KBpYV7MxlBJPVgQE5YHfhGmUHrfKw9R8KA+x8Z1KUv0=
+      POSTGRES_DB: puroxa_dev
+    ports:
+      - "5500:5432"   # 👈 Postgres will be accessible on localhost:5500
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6
+    ports:
+      - "6380:6379"   # 👈 Redis will be accessible on localhost:6380
+volumes:
+  pgdata:
